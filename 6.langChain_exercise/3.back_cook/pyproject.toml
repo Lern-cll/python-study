@@ -1,0 +1,46 @@
+[project]
+name = "3-back-cook"
+version = "0.1.0"
+description = "私人厨师 AI 后端 - FastAPI + LangChain + LangGraph"
+readme = "README.md"
+authors = [
+    { name = "cll", email = "582233293@qq.com" }
+]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # Web 框架
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    # 数据层
+    "sqlalchemy>=2.0.36",
+    "aiosqlite>=0.20.0",
+    # 配置 / 校验
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "python-dotenv>=1.0.0",
+    # LangChain & LangGraph
+    "langchain>=1.3.17",
+    "langchain-anthropic>=1.7.0",
+    "langchain-tavily>=0.2.18",
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
