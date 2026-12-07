@@ -1,0 +1,30 @@
+/* 全局基础样式 */
+:root {
+  --chef-bg: #f7f8fa;
+  --chef-bubble-user: #1989fa;
+  --chef-bubble-assistant: #ffffff;
+  --chef-text-primary: #323233;
+  --chef-text-secondary: #969799;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Microsoft YaHei', 'Source Han Sans CN', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--chef-bg);
+  color: var(--chef-text-primary);
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+}

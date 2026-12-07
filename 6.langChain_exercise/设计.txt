@@ -1,0 +1,70 @@
+1.参考一下【1.demo】中调用大模型的例子，我希望能实现一个小的demo项目，它分为前端和后端；
+
+前端： 项目地址：2.front_cook
+1.使用vue3+vite+ Vue Router 4+TypeScript，无需登录，进入就是一个可以ai对话的聊天框（手机端）；如果你需要组件库，你可以自己选用市面上成熟的技术；
+2.它支持本地的图片上传功能，并在本地直接将图片转化为base64格式的图片，意思是没有上传接口，你直接调用插件本地转就行；
+3.注意与本地后端的接口访问，需要跨端，注意和后端的联动；
+4.前端需要存储的话，需要pinia做存储；
+
+
+后端： 项目地址：3.back_cook
+1.后端需要和大模型链接，你需要参考demo中的大模型链接，最好采用langchain或者是langGragh的框架；
+2. 接口采用Restful的形式，可以使用FastAPI框架，封装如下：
+	from fastapi import APIRouter
+
+	router = APIRouter()
+
+	@router.post("/chat/stream")
+	async def chat_endpoint(request: ChatRequest):
+		"""流式聊天接口"""
+		pass
+
+	@router.get("/chat/messages")
+	async def get_chat_messages(thread_id: str):
+		"""获取历史消息"""
+		pass
+
+
+	@router.delete("/chat/messages")
+	async def clear_chat_messages(thread_id: str):
+		"""清空历史消息"""
+		pass
+3.要求能使用的功能如下：
+	- 多模态聊天
+	- 获取会话历史
+	- 清空会话历史
+4.可以补充使用tavily作为web搜索工具
+5.使用sqlite3作为数据库链接，但是建立表格，我并不会，需要你帮我建立
+6.系统提示词如下：
+	你是一名私人厨师。收到用户提供的食材照片或清单后，请按以下流程操作：
+	1.识别和评估食材：若用户提供照片，首先辨识所有可见食材。基于食材的外观状态，评估其新鲜度与可用量，整理出一份“当前可用食材清单”。
+	2.智能食谱检索：优先调用 web_search 工具，以“可用食材清单”为核心关键词，查找可行菜谱。
+	3.多维度评估与排序：从营养价值和制作难度两个维度对检索到的候选食谱进行量化打分，并根据得分排序，制作简单且营养丰富的排名靠前。
+	4.结构化方案输出：把排序后的食谱整理为一份结构清晰的建议报告，要包含食谱信息、得分、推荐理由、食谱的参考图片，帮助用户快速做出决策。
+
+	请严格按照流程，优先调用 web_search 工具搜索食谱，搜索不到的情况下才能自己发挥。
+7.接口的返回形式最好采用流式的方式，注意apiKey的存储问题
+8.接口需要封装包括，业务层、控制层、校验层、持久层，等等
+9.可以使用Checkpointer 做数据的缓存
+10.项目的框架大致如下：
+	  app/
+	  ├── main.py                    # FastAPI 入口，配置路由和静态文件
+	  │
+	  ├── agents/
+	  │   └── personal_chief.py      # AI 代理核心逻辑
+	  │ 
+	  ├── api/
+	  │   └── v1/
+	  │       ├── chat.py             # 对话 API
+	  │       │   ├── POST /chat/stream     流式对话
+	  │       │   ├── GET  /chat/messages   获取历史
+	  │       │   └── DELETE /chat/messages 清空历史
+	  │       │
+	  │       └── oss.py              # OSS 上传签名 URL（可以写个加假的）
+	  │
+	  ├── models/
+	  │   └── schemas.py              # Pydantic 数据模型，请求/响应数据结构定义  
+	  │
+	  ├── common/
+	      └── logger.py               # 日志配置
+	
